@@ -1,0 +1,85 @@
+ingestion:
+  chunk_size: 512
+  chunk_overlap: 50
+  tokenizer_model: cl100k_base
+
+  # separators tried in order
+  separators:
+    - "\n\n\n"
+    - "\n\n"
+    - "\n"
+    - ". "
+    - " "
+
+  supported_formats:
+    - .pdf
+    - .docx
+    - .txt
+
+  pdf:
+    # minimum line length to be considered body text (filters headers/footers)
+    min_line_chars: 20
+    # number of columns to detect for multi-column layout
+    column_detect_gap: 40
+    # extract figure captions matching these prefixes
+    caption_prefixes:
+      - "Figure"
+      - "Fig."
+      - "Table"
+    # flag table cells when line count in block exceeds threshold
+    table_line_threshold: 3
+
+  docx:
+    # heading styles to recognise
+    heading_styles:
+      - Heading 1
+      - Heading 2
+      - Heading 3
+      - Heading 4
+    # render tables as markdown pipe format
+    table_format: markdown
+    preserve_list_markers: true
+
+  metadata:
+    # category keywords for auto-tagging
+    categories:
+      emergency_procedures:
+        - emergency
+        - safety
+        - drill
+        - muster
+        - evacuation
+      engine_systems:
+        - engine
+        - propulsion
+        - mechanical
+        - diesel
+        - turbine
+      electrical:
+        - electrical
+        - schematic
+        - switchboard
+        - generator
+        - cable
+      navigation:
+        - navigation
+        - bridge
+        - radar
+        - ecdis
+        - gps
+      cargo_operations:
+        - cargo
+        - loading
+        - ballast
+        - stowage
+      maintenance:
+        - maintenance
+        - repair
+        - inspection
+        - overhaul
+      regulations:
+        - regulation
+        - solas
+        - marpol
+        - imo
+        - convention
