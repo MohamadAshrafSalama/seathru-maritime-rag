@@ -1,0 +1,36 @@
+retrieval:
+  top_k: 10
+  rerank_top_k: 5
+
+  dense:
+    weight: 0.7
+
+  sparse:
+    weight: 0.3
+    # BM25 Okapi parameters
+    k1: 1.5
+    b: 0.75
+    epsilon: 0.25
+    # tokenization: lowercase + split on whitespace/punctuation
+    tokenizer: whitespace_lower
+
+  hybrid:
+    # reciprocal rank fusion constant (higher = less steep drop-off)
+    rrf_k: 60
+    # how many candidates to pull from each branch before fusion
+    candidate_multiplier: 2
+
+  reranker:
+    model: cross-encoder/ms-marco-MiniLM-L-6-v2
+    max_length: 512
+    device: cpu
+    # only rerank if retriever returns at least this many results
+    min_candidates: 2
+
+  metadata_filters:
+    # supported filter keys for Pinecone metadata filtering
+    allowed_keys:
+      - category
+      - source
+      - section
+      - page_number
