@@ -219,3 +219,4 @@ class RecursiveChunker:
             if stripped.startswith("#"):
                 return re.sub(r"^#+\s*", "", stripped)
         return ""
+
